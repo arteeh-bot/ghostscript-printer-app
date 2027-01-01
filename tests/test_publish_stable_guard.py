@@ -132,6 +132,11 @@ class StableGuardTests(unittest.TestCase):
         self.stable_is(self.older)
         self.assert_refused(self.probe_commit(self.newer), "Refusing to overwrite")
 
+    def test_existing_commit_naming_another_revision_is_refused(self):
+        self.stable_is(self.older)
+        (self.dir / "commit.json").write_bytes((self.dir / "stable.json").read_bytes())
+        self.assert_refused(self.probe_commit(self.newer), "Refusing to overwrite")
+
     def test_newer_commit_moves_stable(self):
         self.stable_is(self.older)
         self.assert_published(self.publish(self.newer))
